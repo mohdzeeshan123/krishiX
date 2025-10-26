@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KrishiX — Smart Crop Advisory</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-gradient"></div>
+
+    <header class="navbar glass">
+      <div class="brand">
+        <span class="logo">🌾</span>
+        <span class="app-name">KrishiX</span>
+      </div>
+      <div class="nav-actions">
+        <label class="lang-select">
+          <span class="sr-only">Language</span>
+          <select id="language" aria-label="Language selector">
+            <option value="en" selected>English</option>
+            <option value="hi">हिन्दी</option>
+            <option value="ur">اردو</option>
+            <option value="bn">বাংলা</option>
+            <option value="te">తెలుగు</option>
+          </select>
+        </label>
+        <div class="auth">
+          <button class="btn ghost" type="button">Sign In</button>
+          <button class="btn primary" type="button">Sign Up</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <h1 class="title">Smart Crop Advisory System</h1>
+        <p class="subtitle">Upload a crop image to get instant health insights and tailored advice.</p>
+      </section>
+
+      <section class="grid">
+        <div class="card glass" id="upload-card">
+          <h2 class="card-title">Upload Crop Image</h2>
+          <p class="card-desc">Supported formats: JPG, PNG. Max size 10MB.</p>
+          <div class="uploader" id="uploader" role="button" tabindex="0" aria-label="Upload crop image">
+            <input type="file" id="file-input" accept="image/*" aria-label="Choose image" />
+            <div class="uploader-content">
+              <div class="uploader-icon">📷</div>
+              <p class="uploader-text"><strong>Click to upload</strong> or drag and drop</p>
+              <p class="uploader-hint">Image will preview below</p>
+            </div>
+          </div>
+          <div class="preview" id="preview" aria-live="polite">
+            <img id="preview-img" alt="Selected crop preview" />
+            <p class="filename" id="filename"></p>
+          </div>
+        </div>
+
+        <div class="card glass" id="weather-card">
+          <h2 class="card-title">Current Weather</h2>
+          <div class="weather-controls">
+            <div class="location-input">
+              <input type="text" id="location-input" placeholder="Enter city name..." />
+              <button id="search-location" class="btn primary">Search</button>
+            </div>
+            <button id="detect-location" class="btn ghost">📍 Use My Location</button>
+          </div>
+          
+          <div class="weather-display" id="weather-display">
+            <div class="weather-main">
+              <div class="weather-icon" id="weather-icon">🌤️</div>
+              <div class="weather-temp" id="weather-temp">—</div>
+              <div class="weather-desc" id="weather-desc">—</div>
+            </div>
+            <div class="weather-details">
+              <div class="weather-item">
+                <span class="label">Location</span>
+                <span class="value" id="weather-location">—</span>
+              </div>
+              <div class="weather-item">
+                <span class="label">Humidity</span>
+                <span class="value" id="weather-humidity">—</span>
+              </div>
+              <div class="weather-item">
+                <span class="label">Wind</span>
+                <span class="value" id="weather-wind">—</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="weather-loading" id="weather-loading" style="display: none;">
+            <div class="loading-spinner"></div>
+            <p>Loading weather data...</p>
+          </div>
+          
+          <div class="weather-error" id="weather-error" style="display: none;">
+            <p>❌ Unable to fetch weather data. Please try again.</p>
+          </div>
+        </div>
+
+        <div class="card glass" id="advice-card">
+          <h2 class="card-title">Crop Information & Advice</h2>
+          <div class="advice-grid">
+            <div class="info-item">
+              <span class="label">Detected Crop</span>
+              <span class="value" id="detected-crop">—</span>
+            </div>
+            <div class="info-item">
+              <span class="label">Health Status</span>
+              <span class="value status" id="health-status">—</span>
+            </div>
+            <div class="info-item">
+              <span class="label">Confidence</span>
+              <span class="value" id="confidence">—</span>
+            </div>
+          </div>
+
+          <div class="recommendations">
+            <h3 class="card-subtitle">Recommendations</h3>
+            <ul id="recommendation-list" class="list"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer glass">
+      <p>© <span id="year"></span> KrishiX. All rights reserved.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+  </html>
+
+
